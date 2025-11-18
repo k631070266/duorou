@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多肉小农场——种植小课堂</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌵</text></svg>">
+    
+    <!-- 本地优化CSS - 无需网络加载 -->
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // 页面加载完成后的处理
+        window.addEventListener('load', function() {
+            console.log('🌵 多肉小农场样式加载完成');
+            // 隐藏加载屏幕
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => loadingScreen.style.display = 'none', 300);
+            }
+        });
+    </script>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-yellow-50 min-h-screen content-hidden">
+    <!-- 加载提示 -->
+    <div id="loading-screen" class="loading-container">
+        <div class="text-center">
+            <div class="loading-spinner"></div>
+            <h2 style="color: #059669; font-weight: bold; margin-top: 1rem;">多肉小农场加载中...</h2>
+            <p style="color: #10b981;">请稍等片刻～</p>
+        </div>
+    </div>
+    <!-- 顶部标题和导航 -->
+    <header class="bg-white shadow-lg rounded-b-3xl mb-8">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-center mb-4">
+                <div class="text-4xl mr-3">🌵</div>
+                <h1 class="text-3xl md:text-4xl font-bold text-green-600 text-center">
+                    多肉小农场——种植小课堂
+                </h1>
+                <div class="text-4xl ml-3">☀️</div>
+            </div>
+            
+            <nav class="flex justify-center space-x-4 md:space-x-8">
+                <button id="nav-planting" class="nav-btn bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105">
+                    种植步骤
+                </button>
+                <button id="nav-knowledge" class="nav-btn bg-yellow-400 text-green-800 px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition-all transform hover:scale-105">
+                    多肉小知识
+                </button>
+                <button id="nav-quiz" class="nav-btn bg-pink-400 text-white px-6 py-3 rounded-full font-bold hover:bg-pink-500 transition-all transform hover:scale-105">
+                    小测验
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4">
+        <!-- 种植步骤区域 -->
+        <div id="planting-section" class="section-content">
+            <!-- 进度条 -->
+            <div class="bg-white rounded-2xl p-6 mb-8 shadow-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <span id="step-counter" class="text-lg font-bold text-green-600">Step 1/4：选一株可爱的多肉</span>
+                    <div class="flex space-x-2">
+                        <div class="step-indicator w-4 h-4 bg-green-500 rounded-full"></div>
+                        <div class="step-indicator w-4 h-4 bg-gray-300 rounded-full"></div>
+                        <div class="step-indicator w-4 h-4 bg-gray-300 rounded-full"></div>
+                        <div class="step-indicator w-4 h-4 bg-gray-300 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步骤内容 -->
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <!-- 步骤1：选种 -->
+                <div id="step-1" class="step-content active">
+                    <h2 class="text-2xl font-bold text-green-600 mb-6 text-center">选一株你喜欢的多肉朋友吧！</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="plant-card border-4 border-gray-200 rounded-2xl p-4 text-center cursor-pointer" data-plant="bear-paw">
+                            <div class="text-6xl mb-2">🐾</div>
+                            <h3 class="font-bold text-green-600 mb-2">熊童子</h3>
+                            <p class="text-sm text-gray-600">叶子像小熊爪子</p>
+                        </div>
+                        <div class="plant-card border-4 border-gray-200 rounded-2xl p-4 text-center cursor-pointer" data-plant="jade">
+                            <div class="text-6xl mb-2">💎</div>
+                            <h3 class="font-bold text-green-600 mb-2">玉露</h3>
+                            <p class="text-sm text-gray-600">透明的小窗户</p>
+                        </div>
+                        <div class="plant-card border-4 border-gray-200 rounded-2xl p-4 text-center cursor-pointer" data-plant="moonstone">
+                            <div class="text-6xl mb-2">🌙</div>
+                            <h3 class="font-bold text-green-600 mb-2">胧月</h3>
+                            <p class="text-sm text-gray-600">像月亮一样美</p>
+                        </div>
+                        <div class="plant-card border-4 border-gray-200 rounded-2xl p-4 text-center cursor-pointer" data-plant="echeveria">
+                            <div class="text-6xl mb-2">🌹</div>
+                            <h3 class="font-bold text-green-600 mb-2">石莲花</h3>
+                            <p class="text-sm text-gray-600">像玫瑰花一样</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤2：配土 -->
+                <div id="step-2" class="step-content">
+                    <h2 class="text-2xl font-bold text-green-600 mb-6 text-center">我们来给多肉准备营养土吧！</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="soil-ingredient border-4 border-yellow-400 rounded-2xl p-6 text-center cursor-pointer" data-soil="peat">
+                            <div class="text-5xl mb-3">🟫</div>
+                            <h3 class="font-bold text-green-600 mb-2">泥炭土</h3>
+                            <p class="text-sm text-gray-600">提供营养</p>
+                        </div>
+                        <div class="soil-ingredient border-4 border-white rounded-2xl p-6 text-center cursor-pointer" data-soil="perlite">
+                            <div class="text-5xl mb-3">⚪</div>
+                            <h3 class="font-bold text-green-600 mb-2">珍珠岩</h3>
+                            <p class="text-sm text-gray-600">让土更透气</p>
+                        </div>
+                        <div class="soil-ingredient border-4 border-orange-400 rounded-2xl p-6 text-center cursor-pointer" data-soil="gravel">
+                            <div class="text-5xl mb-3">🟠</div>
+                            <h3 class="font-bold text-green-600 mb-2">颗粒土</h3>
+                            <p class="text-sm text-gray-600">帮助排水</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="mix-soil-btn" class="bg-green-500 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-green-600 transition-all transform hover:scale-105">
+                            混合土壤 🥄
+                        </button>
+                    </div>
+                    <div id="mixed-soil-result" class="hidden mt-6 text-center">
+                        <div class="text-6xl mb-2">🌱</div>
+                        <h3 class="text-xl font-bold text-green-600">多肉专用土完成啦！</h3>
+                        <p class="text-gray-600">土要松松的，方便呼吸～</p>
+                    </div>
+                </div>
+
+                <!-- 步骤3：种植 -->
+                <div id="step-3" class="step-content">
+                    <h2 class="text-2xl font-bold text-green-600 mb-6 text-center">把多肉放进土里吧！</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="text-center">
+                            <div class="text-8xl mb-4">🏺</div>
+                            <h3 class="font-bold text-green-600 mb-2">花盆+营养土</h3>
+                            <p class="text-sm text-gray-600">已经准备好了</p>
+                        </div>
+                        <div class="text-center">
+                            <div id="selected-plant-display" class="text-8xl mb-4 cursor-pointer hover:scale-110 transition-transform">🌵</div>
+                            <h3 class="font-bold text-green-600 mb-2">你的多肉</h3>
+                            <p class="text-sm text-gray-600">点击种植到花盆里</p>
+                        </div>
+                    </div>
+                    <div id="planting-result" class="hidden mt-8 text-center">
+                        <div class="text-8xl mb-4">🌵🏺</div>
+                        <h3 class="text-xl font-bold text-green-600 mb-2">种植成功！</h3>
+                        <p class="text-gray-600">你的多肉朋友有新家啦～</p>
+                    </div>
+                </div>
+
+                <!-- 步骤4：养护 -->
+                <div id="step-4" class="step-content">
+                    <h2 class="text-2xl font-bold text-green-600 mb-6 text-center">学会照顾你的多肉朋友！</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-blue-50 rounded-2xl p-6 text-center">
+                            <div class="text-6xl mb-4">💧</div>
+                            <h3 class="font-bold text-blue-600 mb-4">浇水</h3>
+                            <p class="text-sm text-gray-600 mb-4">多肉很怕涝，10天浇一次就够啦</p>
+                            <button id="water-btn" class="bg-blue-500 text-white px-6 py-3 rounded-full font-bold hover:bg-blue-600 transition-all transform hover:scale-105">
+                                点击浇水 💧
+                            </button>
+                            <div id="water-animation" class="hidden mt-4">
+                                <div class="water-drop text-2xl">💧</div>
+                                <div class="water-drop text-2xl" style="animation-delay: 0.2s;">💧</div>
+                                <div class="water-drop text-2xl" style="animation-delay: 0.4s;">💧</div>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 rounded-2xl p-6 text-center">
+                            <div class="text-6xl mb-4">☀️</div>
+                            <h3 class="font-bold text-yellow-600 mb-4">光照</h3>
+                            <p class="text-sm text-gray-600 mb-4">每天晒2小时太阳，夏天要遮阴哦</p>
+                            <button id="sun-btn" class="bg-yellow-500 text-white px-6 py-3 rounded-full font-bold hover:bg-yellow-600 transition-all transform hover:scale-105">
+                                给点阳光 ☀️
+                            </button>
+                            <div id="sun-animation" class="hidden mt-4">
+                                <div class="sun-ray text-3xl">✨</div>
+                                <div class="sun-ray text-3xl" style="animation-delay: 0.3s;">✨</div>
+                                <div class="sun-ray text-3xl" style="animation-delay: 0.6s;">✨</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 导航按钮 -->
+                <div class="flex justify-between mt-8">
+                    <button id="prev-btn" class="bg-gray-400 text-white px-6 py-3 rounded-full font-bold opacity-50 cursor-not-allowed" disabled>
+                        上一步
+                    </button>
+                    <button id="next-btn" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105">
+                        下一步
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 多肉小知识区域 -->
+        <div id="knowledge-section" class="section-content hidden">
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <h2 class="text-3xl font-bold text-green-600 mb-8 text-center">多肉小知识 📚</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-green-50 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">💧</div>
+                        <h3 class="font-bold text-green-600 mb-3">多肉的秘密</h3>
+                        <p class="text-sm text-gray-600">多肉的叶子里藏着水，所以很耐旱，就像小骆驼一样！</p>
+                    </div>
+                    <div class="bg-pink-50 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🌸</div>
+                        <h3 class="font-bold text-pink-600 mb-3">开花惊喜</h3>
+                        <p class="text-sm text-gray-600">有些多肉会开花，像小星星一样，好神奇呀！</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-6 text-center">
+                        <div class="text-6xl mb-4">🌱</div>
+                        <h3 class="font-bold text-blue-600 mb-3">生长缓慢</h3>
+                        <p class="text-sm text-gray-600">多肉长得很慢，要有耐心哦，它们会慢慢变美的！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 小测验区域 -->
+        <div id="quiz-section" class="section-content hidden">
+            <div class="bg-white rounded-2xl p-8 shadow-lg">
+                <h2 class="text-3xl font-bold text-green-600 mb-8 text-center">小测验 📝</h2>
+                <div id="quiz-container">
+                    <div class="quiz-question mb-8">
+                        <h3 class="text-xl font-bold text-gray-700 mb-4">问题1：多肉适合多浇水吗？</h3>
+                        <div class="space-y-3">
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-red-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="false">
+                                A. 是，每天都要浇很多水
+                            </button>
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-green-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="true">
+                                B. 否，10天浇一次就够了
+                            </button>
+                        </div>
+                        <div id="quiz1-feedback" class="mt-4 hidden"></div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <h3 class="text-xl font-bold text-gray-700 mb-4">问题2：多肉喜欢什么样的土？</h3>
+                        <div class="space-y-3">
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-green-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="true">
+                                A. 松松的土，方便呼吸
+                            </button>
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-red-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="false">
+                                B. 硬硬的土，很结实
+                            </button>
+                        </div>
+                        <div id="quiz2-feedback" class="mt-4 hidden"></div>
+                    </div>
+
+                    <div class="quiz-question mb-8">
+                        <h3 class="text-xl font-bold text-gray-700 mb-4">问题3：多肉需要晒太阳吗？</h3>
+                        <div class="space-y-3">
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-green-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="true">
+                                A. 需要，每天晒2小时太阳
+                            </button>
+                            <button class="quiz-option w-full bg-gray-100 hover:bg-red-100 text-left p-4 rounded-xl border-2 border-gray-200" data-answer="false">
+                                B. 不需要，要放在黑暗处
+                            </button>
+                        </div>
+                        <div id="quiz3-feedback" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 鼓励语弹窗 -->
+    <div id="encouragement-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 text-center">
+            <div class="text-6xl mb-4" id="encouragement-emoji">🎉</div>
+            <h3 class="text-2xl font-bold text-green-600 mb-4" id="encouragement-title">太棒了！</h3>
+            <p class="text-gray-600" id="encouragement-message">你离拥有多肉朋友又近一步～</p>
+            <button onclick="closeEncouragement()" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold mt-6 hover:bg-green-600 transition-all transform hover:scale-105">
+                继续加油！
+            </button>
+        </div>
+    </div>
+
+    <script src="script.min.js"></script>
+</body>
+</html>
